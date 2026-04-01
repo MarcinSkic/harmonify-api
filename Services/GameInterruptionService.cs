@@ -31,15 +31,15 @@ public class GameInterruptionService(
     }
 
     game.Tracks = data.Tracks;
-    game.DrawnTracks = GameHelper.DrawTracksRandomly(data.Tracks, data.GameSettings.RoundCount);
+    game.DrawnTracks = GameHelper.DrawTracksRandomly(data.Tracks, data.GameSettings.RoundCount,data.GameSettings.TrackDuration);
     game.Settings = data.GameSettings;
 
     game.CurrentRound = 1;
     gameService.RemoveDisconnectedPlayers(game);
 
     timestamp = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
-    uri = game.CurrentTrack.Uri;
-    preview_url = game.CurrentTrack.Preview_url;
+    uri = game.CurrentTrack.Track.Uri;
+    preview_url = game.CurrentTrack.Track.Preview_url;
     roundService.StartRound(game, timestamp);
     return true;
   }

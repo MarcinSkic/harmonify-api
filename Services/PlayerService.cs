@@ -55,7 +55,7 @@ public class PlayerService(IGameRepository gameRepository) : IPlayerService
 
     var guessTime =
       (DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() - game.RoundStartTimestamp) / 1000;
-    var correctGuess = game.CurrentTrack.Guess;
+    var correctGuess = game.CurrentTrack.Track.Guess;
 
     var roundResult = GameHelper.GetRoundResult(guessTime, userGuess, correctGuess);
 

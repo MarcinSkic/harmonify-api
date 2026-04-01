@@ -186,7 +186,7 @@ public class GameService(IGameRepository gameRepository, IWebSocketSenderService
           var response = new MessageWithData<EndGameResultsDto>
           {
             Type = MessageType.EndGameResults,
-            Data = new EndGameResultsDto { Tracks = game.DrawnTracks, Players = playersDto }
+            Data = new EndGameResultsDto { Tracks = game.DrawnTracks.Select(drawnTrack => drawnTrack.Track).ToList(), Players = playersDto }
           };
 
           await webSocketSender.SendToPlayer(player.Guid, game.Id, response);

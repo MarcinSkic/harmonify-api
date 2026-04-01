@@ -66,7 +66,7 @@ public class RoundService(IWebSocketSenderService webSocketSender, IGameService 
     var response = new MessageWithData<RoundFinishedDto>
     {
       Type = MessageType.NextRound,
-      Data = new RoundFinishedDto { Track = game.CurrentTrack, Players = playersDto }
+      Data = new RoundFinishedDto { Track = game.CurrentTrack.Track, Players = playersDto }
     };
     await webSocketSender.SendToAllPlayers(game.Id, response);
 
@@ -102,9 +102,9 @@ public class RoundService(IWebSocketSenderService webSocketSender, IGameService 
       {
         RoundNumber = game.CurrentRound,
         RoundStartTimestamp = timestamp,
-        Uri = game.CurrentTrack.Uri,
-        TrackStart_ms = 0,
-        Preview_url = game.CurrentTrack.Preview_url
+        Uri = game.CurrentTrack.Track.Uri,
+        TrackStart_ms = game.CurrentTrack.TrackStartMs,
+        Preview_url = game.CurrentTrack.Track.Preview_url
       }
     };
 
