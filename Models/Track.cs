@@ -44,6 +44,6 @@ public class Album
 public class Image
 {
   public required string Url { get; init; }
-  public int Height { get; init; }
-  public int Width { get; init; }
+  public int? Height { get; init; }
+  public int? Width { get; init; }
 }
