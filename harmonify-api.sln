@@ -5,6 +5,8 @@ VisualStudioVersion = 17.5.002.0
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "harmonify-api", "harmonify-api.csproj", "{E5CE21FB-9645-4BF6-869D-1B5D1B5A114B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "harmonify-api.Tests", "tests\harmonify-api.Tests.csproj", "{BBAE3DB7-49EA-476F-8FE9-F0933F9922C7}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{E5CE21FB-9645-4BF6-869D-1B5D1B5A114B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E5CE21FB-9645-4BF6-869D-1B5D1B5A114B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E5CE21FB-9645-4BF6-869D-1B5D1B5A114B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BBAE3DB7-49EA-476F-8FE9-F0933F9922C7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BBAE3DB7-49EA-476F-8FE9-F0933F9922C7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BBAE3DB7-49EA-476F-8FE9-F0933F9922C7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BBAE3DB7-49EA-476F-8FE9-F0933F9922C7}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

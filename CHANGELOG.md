@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+Rewritten as a room server for multiplayer on Navidrome. Not compatible with earlier frontends.
+
+-   The host's browser runs the game; the server keeps the room, players, teams and answers
+-   The whole state of the room is sent after every change, in a new message format
+-   Coming back to a room requires a secret token instead of the public player id
+-   Rooms close 30 minutes after the host disconnects
+-   Removed Spotify tracks, round timers, pausing, scoring and Swagger
+-   Added `/health` and tests, moved to .NET 10
+
 <div align="right">
 
 ## v1.2.0 (2024-06-22)

@@ -1,48 +1,26 @@
-using Harmonify.Data;
-using Harmonify.Handlers;
-using Harmonify.Helpers;
-using Harmonify.Services;
+using Harmonify.Connections;
+using Harmonify.Rooms;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder
-  .Services.AddControllers()
-  .AddJsonOptions(options =>
-  {
-    options.JsonSerializerOptions.Converters.Add(JsonHelper.enumConverter);
-    options.JsonSerializerOptions.PropertyNamingPolicy = JsonHelper
-      .jsonOptions
-      .PropertyNamingPolicy;
-    options.JsonSerializerOptions.TypeInfoResolver = JsonHelper.jsonOptions.TypeInfoResolver;
-  });
-builder.Services.AddSingleton<IGameRepository, GameRepository>();
-builder.Services.AddSingleton<IConnectionRepository, ConnectionRepository>();
+// Request logging prints the query string, which carries the player's secret token.
+builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.Warning);
 
-builder.Services.AddSingleton<IPlayerService, PlayerService>();
-builder.Services.AddSingleton<IGameService, GameService>();
-builder.Services.AddSingleton<IRoundService, RoundService>();
-builder.Services.AddSingleton<IGameInterruptionService, GameInterruptionService>();
-builder.Services.AddSingleton<IWebSocketReceiverService, WebSocketReceiverService>();
-builder.Services.AddSingleton<IWebSocketSenderService, WebSocketSenderService>();
-
-builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
-
-// Add services to the container.
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<RoomRegistry>();
 
 var app = builder.Build();
-app.UseWebSockets();
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-  app.UseSwagger();
-  app.UseSwaggerUI();
-}
+// The pings keep proxies from dropping quiet connections; a missing pong reveals a phone that went to sleep.
+app.UseWebSockets(
+  new WebSocketOptions
+  {
+    KeepAliveInterval = TimeSpan.FromSeconds(20),
+    KeepAliveTimeout = TimeSpan.FromSeconds(20)
+  }
+);
 
-app.UseExceptionHandler(_ => { });
-app.MapControllers();
+app.MapGet("/health", () => Results.Ok());
+app.MapRoomEndpoints();
 
 app.Run();
