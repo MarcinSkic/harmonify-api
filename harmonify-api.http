@@ -1,6 +1,5 @@
 @harmonify_api_HostAddress = http://localhost:5191
 
-GET {{harmonify_api_HostAddress}}/weatherforecast/
-Accept: application/json
+GET {{harmonify_api_HostAddress}}/health
 
 ###
