@@ -7,7 +7,7 @@
 
 Room server for the multiplayer mode of [Harmonify](https://github.com/MarcinSkic/harmonify), the "Name that tune" game. The host opens a room, players join it from their phones with a 4-digit code.
 
-**The host runs the game, the server runs the room.** The server knows the players, the teams and their answers. The state of the game comes from the host's browser and is passed on to everyone; the server reads only its `gameId`, `roundNumber` and `phase`. Rounds, categories, scoring and music all live in the frontend. Rooms are kept in memory only, so they do not survive a restart and the server has to run as a single instance.
+**The host runs the game, the server runs the room.** The server knows the players, the teams and their answers. The state of the game comes from the host's browser and is passed on to everyone; the server reads only its `gameId`, `roundNumber`, `phase` and `acceptsAnswers`. Rounds, categories, scoring and music all live in the frontend. Rooms are kept in memory only, so they do not survive a restart and the server has to run as a single instance.
 
 ## Running locally
 
@@ -59,8 +59,9 @@ Server to client:
 | `error` | the sender | `{ code, message }` |
 
 - `players`: `{ id, nickname, connected, teamId }[]`, without the host; `teams`: `{ id, name }[]`
-- `game`: `null` in the lobby, otherwise `{ gameId, roundNumber, maxRounds, phase, currentTeamId, combination, standings, track }`
+- `game`: `null` in the lobby, otherwise `{ gameId, roundNumber, maxRounds, phase, acceptsAnswers, currentTeamId, combination, standings, track }`
     - `phase`: `pickingCategory`, `playing`, `scoring`, `leaderboard` or `finished`
+    - `acceptsAnswers`: `false` when teams answer out loud; `answer` is then refused with `answerClosed`
     - `combination`: `{ name, points }` or `null`; `standings`: `{ teamId, score, roundPoints }[]` or `null`
     - `track`: `{ title, artist, album, coverUrl }` or `null`; always `null` in `pickingCategory` and `playing`, even if the host sends it
 - `code`: `forbidden`, `invalidMessage`, `nameTaken`, `teamNotFound`, `teamLocked`, `answerClosed` or `alreadyAnswered`
@@ -74,7 +75,7 @@ Client to server ("lobby" means that `game` is `null` or its phase is `finished`
 | `joinTeam` | player | `{ teamId }` | freely in the lobby; during the game only players without a team |
 | `leaveTeam` | player | – | only in the lobby |
 | `removeTeam` | host | `{ teamId }` | only in the lobby; its members become spectators |
-| `answer` | player with a team | `{ gameId, roundNumber, text }` | 1–200 characters, only while this round is `playing`; the first answer of a team counts |
+| `answer` | player with a team | `{ gameId, roundNumber, text }` | 1–200 characters, only while this round is `playing` and the game has `acceptsAnswers`; the first answer of a team counts |
 | `publishGame` | host | the `game` object or `null` | all fields are required; a new `gameId` or `roundNumber` clears the answers, `null` goes back to the lobby |
 | `clearAnswers` | host | – | for another track in the same round |
 | `leave` | player | – | removes the player from the room |

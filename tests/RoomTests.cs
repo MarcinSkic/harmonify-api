@@ -12,7 +12,7 @@ public class RoomTests
     string gameId = "g1",
     int round = 1,
     TrackInfo? track = null
-  ) => new(gameId, round, 10, phase, null, new("Rock, ?", 100), [], track);
+  ) => new(gameId, round, 10, phase, true, null, new("Rock, ?", 100), [], track);
 
   static readonly TrackInfo Track = new("Title", "Artist", null, null);
 
@@ -266,6 +266,17 @@ public class RoomTests
     Ok(room.Host, new PublishGame(Game()));
     Fails(ErrorCode.AnswerClosed, player, new SubmitAnswer("g2", 1, "x"));
     Fails(ErrorCode.AnswerClosed, player, new SubmitAnswer("g1", 2, "x"));
+  }
+
+  [Fact]
+  public void Answers_are_closed_in_a_game_that_does_not_accept_them()
+  {
+    var player = PlayerInTeam("A");
+    Ok(room.Host, new PublishGame(Game() with { AcceptsAnswers = false }));
+    Fails(ErrorCode.AnswerClosed, player, new SubmitAnswer("g1", 1, "x"));
+
+    Ok(room.Host, new PublishGame(Game()));
+    Ok(player, new SubmitAnswer("g1", 1, "x"));
   }
 
   [Fact]

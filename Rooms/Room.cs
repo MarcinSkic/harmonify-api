@@ -132,7 +132,7 @@ public class Room(string id)
     if (player.TeamId is null)
       return ErrorCode.Forbidden;
     if (
-      game is not { Phase: GamePhase.Playing }
+      game is not { Phase: GamePhase.Playing, AcceptsAnswers: true }
       || game.GameId != answer.GameId
       || game.RoundNumber != answer.RoundNumber
     )

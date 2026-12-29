@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.WebSockets;
 using System.Text;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 using Harmonify.Connections;
 
@@ -12,13 +13,19 @@ public sealed class ServerTests : IDisposable
 
   public void Dispose() => server.Dispose();
 
-  static object Game(string phase, int round = 1, object? track = null) =>
+  static object Game(
+    string phase,
+    int round = 1,
+    object? track = null,
+    bool acceptsAnswers = true
+  ) =>
     new
     {
       gameId = "g1",
       roundNumber = round,
       maxRounds = 10,
       phase,
+      acceptsAnswers,
       currentTeamId = (string?)null,
       combination = new { name = "Rock, ?", points = 100 },
       standings = Array.Empty<object>(),
@@ -237,6 +244,23 @@ public sealed class ServerTests : IDisposable
 
     await b.UntilAsync("room", r => r["game"] is not null);
     Assert.DoesNotContain("error", b.ReceivedTypes);
+  }
+
+  [Fact]
+  public async Task Accepting_answers_is_required_and_passed_on()
+  {
+    var host = await server.CreateRoomAsync();
+    var player = await server.JoinAsync(host.RoomId);
+    await host.CatchUpAsync();
+
+    var incomplete = JsonSerializer.SerializeToNode(Game("playing"))!.AsObject();
+    incomplete.Remove("acceptsAnswers");
+    await host.SendAsync("publishGame", incomplete);
+    await host.ExpectErrorAsync("invalidMessage");
+
+    await host.SendAsync("publishGame", Game("playing", acceptsAnswers: false));
+    var room = await player.UntilAsync("room", r => r["game"] is not null);
+    Assert.False((bool)room["game"]!["acceptsAnswers"]!);
   }
 
   [Theory]

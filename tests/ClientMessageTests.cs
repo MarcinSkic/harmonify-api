@@ -6,7 +6,7 @@ namespace Harmonify.Tests;
 public class ClientMessageTests
 {
   const string Game = """
-    {"gameId":"g1","roundNumber":2,"maxRounds":null,"phase":"pickingCategory","currentTeamId":"t",
+    {"gameId":"g1","roundNumber":2,"maxRounds":null,"phase":"pickingCategory","acceptsAnswers":true,"currentTeamId":"t",
      "combination":{"name":"?","points":12.5},"standings":[{"teamId":"t","score":1,"roundPoints":0}],
      "track":null}
     """;
@@ -70,6 +70,8 @@ public class ClientMessageTests
   [InlineData("\"pickingCategory\"", "\"dancing\"")]
   [InlineData("\"pickingCategory\"", "1")]
   [InlineData("\"track\":null", "\"other\":null")]
+  [InlineData("\"acceptsAnswers\":true,", "")]
+  [InlineData("\"acceptsAnswers\":true", "\"acceptsAnswers\":null")]
   [InlineData("\"gameId\":\"g1\"", "\"gameId\":null")]
   [InlineData("\"name\":\"?\"", "\"name\":null")]
   public void Game_state_of_wrong_shape_is_null(string valid, string invalid) =>

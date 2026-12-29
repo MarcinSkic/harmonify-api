@@ -10,13 +10,15 @@ public enum GamePhase
 }
 
 /// <summary>
-/// The game as the host announces it. The server passes it on and reads only the game id, round number and phase.
+/// The game as the host announces it. The server passes it on and reads only the game id,
+/// round number, phase and whether answers are accepted.
 /// </summary>
 public record GameState(
   string GameId,
   int RoundNumber,
   int? MaxRounds,
   GamePhase Phase,
+  bool AcceptsAnswers,
   string? CurrentTeamId,
   Combination? Combination,
   IReadOnlyList<Standing>? Standings,
